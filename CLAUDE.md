@@ -51,7 +51,7 @@ Sistema web de gestión de una biblioteca personal de libros.
 - No leer, imprimir ni pegar en comandos o herramientas los valores de claves y tokens.
 - El usuario los copia con `pbcopy`/`pbpaste` y los pega él mismo en Render o GitHub. Para guardar un secreto local, usar archivos `backend/.env.*`.
 - Secretos actuales:
-  - `HEALTHCHECK_TOKEN`: Render y GitHub.
+  - `HEALTHCHECK_TOKEN`: Render y GitHub (repo privado `oracle-keepalive`).
   - `GOOGLE_BOOKS_API_KEY`: Render; copia local en `backend/.env.googlebooks`.
   - `GEMINI_API_KEY` y `GROQ_API_KEY`: Render; copia local en `backend/.env.ai` (lo carga `config.py`).
   - Credenciales de Oracle, JWT y SMTP: Render.
@@ -99,5 +99,5 @@ Sistema web de gestión de una biblioteca personal de libros.
   - El usuario suele tener `npm run dev` corriendo en el puerto 5173: usar otro puerto, no detener su servidor.
   - Con la caché de Vite en frío, la primera ejecución E2E puede fallar por una recarga de página; repetir antes de investigar.
 - **Cámara en el celular:** `npm run dev:mobile` levanta Vite con HTTPS en la red local y la API por el proxy `/api` (`VITE_PROXY_TARGET`).
-- **Keepalive de Oracle:** el workflow `.github/workflows/oracle-keepalive.yml` llama todos los días a `GET /health/db`; se puede ejecutar a mano con `gh workflow run oracle-keepalive.yml --ref main`.
+- **Keepalive de Oracle:** el workflow `testdb-keepalive.yml` del repo privado `fsanhuezan73/oracle-keepalive` llama todos los días a `GET /health/db`; se puede ejecutar a mano con `gh workflow run testdb-keepalive.yml -R fsanhuezan73/oracle-keepalive --ref main`. No eliminar el endpoint ni `HEALTHCHECK_TOKEN` en Render: ese workflow los usa.
 - **Funcionalidad pendiente del top 3:** resúmenes con IA (Fase 2). Las recomendaciones (Fase 1) están en `docs/recomendaciones-ia.md`. **Deuda técnica:** CI de tests en PRs, consultas N+1 de autores en `GET /books/`, paginación y exportar/importar CSV.
